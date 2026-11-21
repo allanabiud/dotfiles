@@ -92,12 +92,5 @@ source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 ### Fastfetch
 fastfetch
 
-### Pywal
-# Import colorscheme from 'wal' asynchronously
-# (cat ~/.cache/wal/sequences &)
-
 # bun completions
 [ -s "/home/allanabiud/.bun/_bun" ] && source "/home/allanabiud/.bun/_bun"
-
-# kilo
-export PATH=/home/allanabiud/.kilo/bin:$PATH

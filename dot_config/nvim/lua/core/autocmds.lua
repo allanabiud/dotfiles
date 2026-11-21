@@ -62,3 +62,17 @@ vim.api.nvim_create_autocmd("VimEnter", {
     end
   end,
 })
+
+-- Harden gopass secret buffers: never write swap, backup, undo, or shada to disk
+vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
+  desc = "Disable swap/backup/undo/shada for gopass secret buffers",
+  group = vim.api.nvim_create_augroup("gopass-secure-buffer", { clear = true }),
+  pattern = "/dev/shm/gopass*",
+  callback = function()
+    vim.opt_local.swapfile = false
+    vim.opt_local.backup = false
+    vim.opt_local.writebackup = false
+    vim.opt_local.undofile = false
+    vim.opt_local.shada = ""
+  end,
+})
