@@ -95,11 +95,3 @@ fastfetch
 # bun completions
 [ -s "/home/allanabiud/.bun/_bun" ] && source "/home/allanabiud/.bun/_bun"
 
-# Mount NYAGAKA-PC - DATA
-mount_nyagaka-pc-data() {
-  local user
-  user="$(gopass show -o family/nyagaka-pc-smb username)"
-  PASSWD="$(gopass show -o family/nyagaka-pc-smb)" \
-    sudo --preserve-env=PASSWD mount -t cifs //192.168.0.29/DATA /mnt/nyagaka-pc-data/ \
-    -o "username=$user,uid=$(id -u),gid=$(id -g),iocharset=utf8"
-}
