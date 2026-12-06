@@ -15,5 +15,4 @@ binds {
     Mod+Z { spawn-sh "alacritty --title=zellij -e zellij -l welcome"; }
     Mod+N { spawn "pcmanfm"; }
     Mod+Alt+N { spawn-sh "dfiles open --new-window ~"; }
-    Mod+Alt+Space { spawn-sh "gopass ls --flat | dms dmenu | xargs --no-run-if-empty gopass show -c"; }
 }

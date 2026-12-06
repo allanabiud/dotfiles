@@ -1,0 +1,47 @@
+[output]
+folder = "/home/allanabiud/Media/Comics"
+format = "cbz"
+image-extensions = [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".jxl",
+]
+remove-extensions = [
+    ".nfo",
+    ".sfv",
+    ".db",
+    ".DS_Store",
+]
+webp = false
+webp-jobs = 4
+webp-lossless = false
+webp-quality = 80
+
+[output.comic-info]
+create = true
+handle-pages = true
+
+[output.metron-info]
+create = true
+
+[output.naming]
+pattern = "{publisher-name}/{series-name}[ ({series-year})][ \\[{format-short}\\]/{series-name} #{number:3}[ ({cover-year})]"
+seperator = " "
+
+[services]
+order = [
+    "Comicvine",
+    "Metron",
+]
+
+[services.comicvine]
+api-key = "{{ .perdoo.comicvine_api_key }}"
+
+[services.metron]
+token = "{{ .perdoo.metron_api_token }}"
+
+[sync]
+cover-hash-distance = 10
+days = 28
