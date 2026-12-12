@@ -34,3 +34,4 @@ include "custom/rules.kdl"
 // User keybinds — must remain after the DMS includes above: niri lets the
 // last definition of a key win, so this is what overrides DMS defaults.
 include "custom/binds.kdl"
+include "dms/animations.kdl"
