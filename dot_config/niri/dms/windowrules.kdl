@@ -39,7 +39,6 @@ window-rule {
 
 // @id=custom-half-width-apps @name=Half width apps
 window-rule {
-    match app-id="pcmanfm"
     match app-id="dev.duxlabs.files"
     match app-id="localsend"
     match app-id="org.gnome.Nautilus"
