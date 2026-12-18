@@ -77,9 +77,8 @@ binds {
     Mod+Up { focus-window-up; }
     Mod+W { toggle-column-tabbed-display; }
     Mod+Shift+E { quit; }
-    Mod+Alt+M { spawn-sh "alacritty --title=jellyfin-tui -e jellyfin-tui --offline"; }
     Mod+B { spawn "vivaldi-stable"; }
-    Mod+M { spawn-sh "alacritty --title=jellyfin-tui -e jellyfin-tui"; }
+    Mod+M { spawn "dmusic" "show"; }
     Mod+Return { spawn "alacritty"; }
     Mod+Z { spawn-sh "alacritty --title=zellij -e zellij -l welcome"; }
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
