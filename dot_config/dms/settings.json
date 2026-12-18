@@ -909,5 +909,7 @@
   "acSuspendTimeout": 900,
   "batteryMonitorTimeout": 600,
   "batteryLockTimeout": 300,
-  "batterySuspendTimeout": 900
+  "batterySuspendTimeout": 900,
+  "iconAppStyle": "color",
+  "iconFinish": "flat"
 }
