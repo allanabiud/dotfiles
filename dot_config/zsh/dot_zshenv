@@ -1,6 +1,6 @@
 ### DEFAULT TERMINAL AND EDITOR
-export TERMINAL="/usr/sbin/kitty"
-export TERMCMD="kitty"
+export TERMINAL="/usr/bin/alacritty"
+export TERMCMD="alacritty"
 export EDITOR="/usr/bin/nvim"
 
 ### XDG VARIABLES

@@ -1,37 +1,32 @@
 // ============================================
-// DMS Configurations
+// WHO OWNS WHAT
 // ============================================
-include "dms/outputs.kdl"
-include "dms/cursor.kdl"
+// Rule: if DMS can manage it, change it in DMS Settings. custom.kdl holds only
+// what DMS cannot manage, so nothing there should repeat a DMS setting.
+//
+// dms/ YOUR DATA (edit in DMS Settings; tracked by chezmoi):
+//   binds, windowrules, outputs
+// dms/ GENERATED (never edit or track):
+//   layout, alttab, input, wpblur, colors, binds-next
+// dms/ GENERATED (never edit; chezmoi seeds new machines only):
+//   cursor, animations
+// custom.kdl HAND-WRITTEN (edit there; tracked by chezmoi)
+// Startup apps: DMS Settings > Autostart. Lock/sleep timers: DMS Settings.
+//
+// After changing something in DMS Settings: chezmoi re-add
 
-// DMS input settings (mouse/touchpad accel, etc.). Seeded by chezmoi like the
-// files above, so it's a plain include. custom/inputs.kdl comes later and
-// replaces whole sections, which is where our own input preferences win.
-include "dms/input.kdl"
-
-include "dms/colors.kdl"
-include "dms/layout.kdl"
-
-// DMS owns these three (they're in .chezmoiignore and DMS rewrites them).
-// optional=true so that a freshly-bootstrapped system still loads this config
-// before DMS has deployed them; niri watches the paths either way and picks
-// them up as soon as they appear.
+// DMS. Optional, so a new machine loads before DMS has written them.
+include optional=true "dms/outputs.kdl"
+include optional=true "dms/cursor.kdl"
+include optional=true "dms/input.kdl"
+include optional=true "dms/colors.kdl"
+include optional=true "dms/layout.kdl"
+include optional=true "dms/animations.kdl"
+include optional=true "dms/binds-next.kdl"
 include optional=true "dms/binds.kdl"
 include optional=true "dms/alttab.kdl"
-
-include "dms/wpblur.kdl"
+include optional=true "dms/wpblur.kdl"
 include optional=true "dms/windowrules.kdl"
 
-// ============================================
-// Custom Overrides
-// ============================================
-include "custom/startup.kdl"
-include "custom/inputs.kdl"
-include "custom/layout.kdl"
-include "custom/misc.kdl"
-include "custom/rules.kdl"
-
-// User keybinds — must remain after the DMS includes above: niri lets the
-// last definition of a key win, so this is what overrides DMS defaults.
-include "custom/binds.kdl"
-include "dms/animations.kdl"
+// Not manageable by DMS
+include "custom.kdl"

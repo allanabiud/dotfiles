@@ -2,10 +2,14 @@
 .config/alacritty/dank-theme.toml
 .config/nvim/colors/dms.lua
 .config/nvim/lazy-lock.json
-.config/niri/dms/binds.kdl
-.config/niri/dms/binds-next.kdl
+# (niri: binds, windowrules and outputs are our data, so they ARE tracked;
+# cursor and animations are create_ seeds. See the table in niri/config.kdl.)
 .config/niri/dms/alttab.kdl
-.config/niri/dms/windowrules.kdl
+.config/niri/dms/binds-next.kdl
+.config/niri/dms/colors.kdl
+.config/niri/dms/input.kdl
+.config/niri/dms/layout.kdl
+.config/niri/dms/wpblur.kdl
 
 # Inactive desktop environments & window managers
 .config/i3/**

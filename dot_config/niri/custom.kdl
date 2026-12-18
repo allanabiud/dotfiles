@@ -1,0 +1,81 @@
+// Only what DMS has no global setting for. Everything else: DMS Settings.
+
+// --- Workspaces and layers ---
+// Named workspace needed by the "App workspace 1" rule in DMS.
+workspace "1"
+
+// Keep the DMS wallpaper still behind workspaces and in the overview.
+layer-rule {
+    match namespace="^quickshell$"
+    place-within-backdrop true
+}
+
+// --- Input ---
+input {
+    warp-mouse-to-focus
+    // Leave the power key to the DMS power menu bind.
+    disable-power-key-handling
+}
+
+// --- Layout (DMS only offers column widths per monitor) ---
+layout {
+    default-column-display "tabbed"
+    default-column-width { proportion 1.0; }
+
+    preset-column-widths {
+        proportion 0.5
+        proportion 0.75
+        proportion 0.9
+        proportion 1.0
+    }
+
+    tab-indicator {
+        width 8
+        gap 8
+        hide-when-single-tab
+        length total-proportion=0.7
+        position "left"
+        place-within-column
+        corner-radius 1.5
+        gaps-between-tabs 10
+    }
+}
+
+// --- Behaviour ---
+prefer-no-csd
+
+config-notification {
+    disable-failed
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+overview {
+    workspace-shadow {
+        off
+    }
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+recent-windows {
+    off
+}
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+// --- Environment for apps niri starts ---
+environment {
+    QT_QPA_PLATFORM "wayland;xcb"
+    QT_QPA_PLATFORMTHEME "gtk3"
+    QT_QPA_PLATFORMTHEME_QT6 "gtk3"
+    TERMINAL "alacritty"
+}
