@@ -11,12 +11,11 @@ window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
     open-floating false
     open-maximized true
-    open-maximized-to-edges true
 }
 
-// @id=custom-dms-password-prompt @name=DMS password prompt
+// @id=custom-dms-small-dialogs @name=DMS small dialogs
 window-rule {
-    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$" title="^Authentication$"
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$" title="^(Authentication|Rename Workspace|Open with.*|Select Application|(New|Edit) Window Rule|Keyboard shortcuts|What's New|Welcome|(?i:add .*widget.*))$"
     open-floating true
     open-maximized false
     open-maximized-to-edges false
